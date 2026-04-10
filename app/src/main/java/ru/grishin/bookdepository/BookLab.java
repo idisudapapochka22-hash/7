@@ -4,6 +4,7 @@ import android.content.Context;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class BookLab {
 
@@ -29,5 +30,13 @@ public class BookLab {
 
     public List<Book> getBooks() {
         return mBooks;
+    }
+    public Book getBook(UUID id) {
+        for (Book book : mBooks) {
+            if (book.getId().equals(id)) {
+                return book;
+            }
+        }
+        return null;
     }
 }
