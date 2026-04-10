@@ -15,13 +15,15 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.text.SimpleDateFormat;
 import java.util.List;
 import java.util.Locale;
+
 public class BookListFragment extends Fragment {
 
     private RecyclerView mBookRecyclerView;
     private BookAdapter mAdapter;
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_book_list, container, false);
 
         mBookRecyclerView = view.findViewById(R.id.book_recycler_view);
@@ -30,6 +32,12 @@ public class BookListFragment extends Fragment {
         updateUI();
 
         return view;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        updateUI();
     }
 
     private void updateUI() {
@@ -44,6 +52,7 @@ public class BookListFragment extends Fragment {
         }
     }
 
+    // ViewHolder
     private class BookHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
 
         private Book mBook;
@@ -62,6 +71,7 @@ public class BookListFragment extends Fragment {
 
         public void bind(Book book) {
             mBook = book;
+
             mTitleTextView.setText(mBook.getTitle());
 
             SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault());
@@ -72,12 +82,14 @@ public class BookListFragment extends Fragment {
 
         @Override
         public void onClick(View v) {
-            Intent intent = BookActivity.newIntent(getActivity(), mBook.getId());
+            Intent intent = BookPagerActivity.newIntent(getActivity(), mBook.getId());
             startActivity(intent);
         }
     }
 
+    // Adapter
     private class BookAdapter extends RecyclerView.Adapter<BookHolder> {
+
         private List<Book> mBooks;
 
         public BookAdapter(List<Book> books) {
@@ -100,10 +112,5 @@ public class BookListFragment extends Fragment {
         public int getItemCount() {
             return mBooks.size();
         }
-    }
-    @Override
-    public void onResume() {
-        super.onResume();
-        updateUI();
     }
 }
